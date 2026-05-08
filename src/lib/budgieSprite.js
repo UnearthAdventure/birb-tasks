@@ -40,15 +40,17 @@ function drawBudgie(ctx, s, headYOffset = 0, wingSpread = 0) {
 
   // --- Wings ---
   const wingY = 30 * s
-  const wingOpenLeft = wingSpread * 14 * s
-  const wingOpenRight = wingSpread * 14 * s
+  // wingOpen values are in logical pixels (NOT pre-scaled) so they can be
+  // multiplied by s correctly in the lineTo calls below
+  const wingOpenLeft = wingSpread * 14
+  const wingOpenRight = wingSpread * 14
 
   // Left wing
   ctx.fillStyle = C.wingDark
   ctx.beginPath()
   ctx.moveTo(15 * s, wingY)
-  ctx.lineTo((15 - wingOpenLeft) * s, (wingY + 10 * s * (1 + wingSpread)))
-  ctx.lineTo(18 * s, (wingY + 14 * s))
+  ctx.lineTo((15 - wingOpenLeft) * s, wingY + 10 * s * (1 + wingSpread))
+  ctx.lineTo(18 * s, wingY + 14 * s)
   ctx.closePath()
   ctx.fill()
 
@@ -56,8 +58,8 @@ function drawBudgie(ctx, s, headYOffset = 0, wingSpread = 0) {
   ctx.fillStyle = C.wingDark
   ctx.beginPath()
   ctx.moveTo(33 * s, wingY)
-  ctx.lineTo((33 + wingOpenRight) * s, (wingY + 10 * s * (1 + wingSpread)))
-  ctx.lineTo(30 * s, (wingY + 14 * s))
+  ctx.lineTo((33 + wingOpenRight) * s, wingY + 10 * s * (1 + wingSpread))
+  ctx.lineTo(30 * s, wingY + 14 * s)
   ctx.closePath()
   ctx.fill()
 

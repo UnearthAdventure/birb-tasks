@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crt-bg: #0a0a1a;
+  --crt-green: #00ff41;
+  --crt-yellow: #ffff00;
+  --crt-dim: #444444;
+  --crt-border: rgba(0, 255, 65, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--crt-bg);
+  color: var(--crt-green);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* CRT scanlines overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* CRT glow on key text */
+.crt-glow {
+  text-shadow: 0 0 8px var(--crt-green);
+}
+
+.crt-glow-yellow {
+  text-shadow: 0 0 8px var(--crt-yellow);
+}
+
+/* Pixel border utility */
+.pixel-border {
+  border: 1px solid var(--crt-border);
+}
+
+.pixel-border-bright {
+  border: 1px solid var(--crt-green);
+}
+
+.pixel-border-yellow {
+  border: 1px solid rgba(255, 255, 0, 0.6);
+}
+
+/* Section label style */
+.section-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--crt-green);
+  opacity: 0.7;
+}
+
+/* Priority task left accent */
+.priority-accent {
+  border-left: 3px solid var(--crt-yellow);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--crt-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--crt-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crt-green);
+}
+
+/* Flash animation for task completion */
+@keyframes taskFlash {
+  0% { background-color: transparent; }
+  50% { background-color: rgba(0, 255, 65, 0.3); }
+  100% { background-color: transparent; }
+}
+
+.task-flash {
+  animation: taskFlash 0.1s ease-in-out;
+}
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+/* Confetti particles */
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  animation: confettiFall linear forwards;
+}
+
+/* Speech bubble fade */
+@keyframes speechFade {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.speech-fade {
+  animation: speechFade 0.2s ease-out forwards;
+}
